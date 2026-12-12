@@ -1,63 +1,62 @@
-import { ExternalLink, Github, Folder } from "lucide-react";
-import { Button } from "@/components/ui/button";
-const projects = [{
-  title: "Portfolio Webpage",
-  description: "Designed and developed a modern, responsive personal portfolio website to showcase my skills, education, internships, and projects. Built with React, TypeScript, and Tailwind CSS, featuring smooth animations and a clean dark theme.",
-  tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-  github: "https://github.com/takachi05",
-  live: "https://portfolio2chine2sohaib.lovable.app"
-}, {
-  title: "USB Activity Monitoring & Alerting System",
-  description: "Designed and developed a system to monitor USB device activity in real time, detect unauthorized connections, and generate automated alerts. Logs all USB events for traceability and improved security in sensitive environments.",
-  tech: ["Python", "System APIs", "Logging", "Event Detection"],
-  github: "https://github.com/takachi05",
-  live: "#"
-}, {
-  title: "Log-Based Alerting & Monitoring Platform",
-  description: "Built a log monitoring system that analyzes system and application logs to detect anomalies, errors, and suspicious behavior. Triggers alerts based on predefined rules for quick incident response.",
-  tech: ["Python", "Log Parsing", "Linux", "Automation"],
-  github: "https://github.com/takachi05",
-  live: "#"
-}];
-const ProjectsSection = () => {
-  return <section id="projects" className="bg-card">
-      <div className="section-container">
-        <h2 className="section-title text-muted-foreground">
-          Featured <span className="gradient-text">Projects</span>
-        </h2>
-        
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, index) => <div key={index} className="group p-6 rounded-xl bg-background card-hover border border-border opacity-0 animate-scale-in" style={{
-          animationDelay: `${0.1 + index * 0.1}s`
-        }}>
-              <div className="flex items-start justify-between mb-4 text-inherit">
-                <Folder className="w-10 h-10 text-primary" />
-                <div className="flex gap-3">
-                  <a href={project.github} className="text-muted-foreground hover:text-primary transition-colors">
-                    <Github className="w-5 h-5" />
-                  </a>
-                  <a href={project.live} className="text-muted-foreground hover:text-primary transition-colors">
-                    <ExternalLink className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-              
-              <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              
-              <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                {project.description}
-              </p>
-              
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((tech, techIndex) => <span key={techIndex} className="px-3 py-1 text-xs font-mono bg-secondary text-secondary-foreground rounded-full">
-                    {tech}
-                  </span>)}
-              </div>
-            </div>)}
-        </div>
+import { Bell, FileText, ListFilter, Usb, Activity } from "lucide-react";
+
+const projects = [
+  {
+    title: "USB Activity Monitoring & Alerting System",
+    domain: "Device security",
+    description: "Monitors USB device activity in real time and generates alerts when it detects unauthorized connections. Records USB events for later review.",
+    tech: ["Python", "System APIs", "Event Detection", "Logging"],
+    flow: [
+      { label: "USB events", icon: Usb },
+      { label: "Activity monitor", icon: Activity },
+      { label: "Logs and alerts", icon: Bell },
+    ],
+  },
+  {
+    title: "Log-Based Alerting & Monitoring Platform",
+    domain: "Security monitoring",
+    description: "Analyzes system and application logs for errors, anomalies, and suspicious activity. Uses predefined rules to trigger alerts.",
+    tech: ["Python", "Linux", "Log Parsing", "Automation"],
+    flow: [
+      { label: "Log sources", icon: FileText },
+      { label: "Rule checks", icon: ListFilter },
+      { label: "Alerts", icon: Bell },
+    ],
+  },
+];
+
+const ProjectsSection = () => (
+  <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="section-shell bg-muted/40">
+    <div className="site-container">
+      <h2 id="projects-title" className="section-title">Technical projects</h2>
+      <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-6">
+        {projects.map(({ title, domain, description, flow, tech }) => (
+          <article key={title} className="surface interactive-surface overflow-hidden">
+            <div className="relative isolate border-b border-border bg-background/70 px-4 py-8 sm:px-7 sm:py-10">
+              <div aria-hidden="true" className="topology-grid pointer-events-none absolute inset-0 -z-10" />
+              <ol aria-label="Project workflow" className="relative grid grid-cols-3 gap-1">
+                <li aria-hidden="true" className="pointer-events-none absolute left-[16%] right-[16%] top-[1.375rem] -z-10 border-t border-dashed border-primary/55" />
+                {flow.map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex min-w-0 flex-col items-center gap-3 text-center">
+                    <span className="icon-frame bg-card"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                    <span className="font-mono text-[.69rem] leading-snug text-muted-foreground sm:text-xs">{label}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="p-5 sm:p-7">
+              <p className="eyebrow">{domain}</p>
+              <h3 className="mt-2 text-[1.55rem] leading-tight sm:text-2xl">{title}</h3>
+              <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
+              <ul aria-label="Technologies and methods" className="mt-6 flex flex-wrap gap-2">
+                {tech.map((item) => <li key={item} className="tech-tag">{item}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>;
-};
+    </div>
+  </section>
+);
+
 export default ProjectsSection;
