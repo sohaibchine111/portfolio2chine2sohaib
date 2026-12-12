@@ -2,129 +2,182 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 270 50% 15%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 270 50% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 270 50% 15%;
-
-    --primary: 270 70% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 270 30% 95%;
-    --secondary-foreground: 270 50% 15%;
-
-    --muted: 270 20% 96%;
-    --muted-foreground: 270 15% 45%;
-
-    --accent: 280 75% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 270 20% 90%;
-    --input: 270 20% 90%;
-    --ring: 270 70% 55%;
-
-    --radius: 0.75rem;
-
-    --gradient-primary: linear-gradient(135deg, hsl(270 70% 55%) 0%, hsl(290 70% 60%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(270 30% 97%) 100%);
-    --shadow-glow: 0 0 40px hsl(270 70% 55% / 0.2);
-    --shadow-card: 0 4px 20px hsl(270 50% 15% / 0.08);
-  }
-
-  .dark {
-    --background: 270 25% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 270 25% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 270 25% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 270 70% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 270 20% 18%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 270 20% 15%;
-    --muted-foreground: 270 15% 60%;
-
-    --accent: 280 75% 65%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 270 20% 20%;
-    --input: 270 20% 20%;
-    --ring: 270 70% 60%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(270 70% 60%) 0%, hsl(290 70% 65%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(270 25% 8%) 0%, hsl(270 30% 12%) 100%);
-    --shadow-glow: 0 0 60px hsl(270 70% 60% / 0.25);
-    --shadow-card: 0 4px 30px hsl(0 0% 0% / 0.3);
-  }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  :root {
+    color-scheme: dark;
+    --background: 223 49% 8.4%;
+    --foreground: 210 40% 96%;
+    --card: 219 48% 12.75%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: 199 93% 59.6%;
+    --primary-foreground: 223 49% 8%;
+    --secondary: 218 40% 17%;
+    --secondary-foreground: var(--foreground);
+    --muted: 221 40% 11%;
+    --muted-foreground: 216 22% 72%;
+    --accent: 173 66% 50%;
+    --accent-foreground: var(--primary-foreground);
+    --destructive: 0 75% 53%;
+    --destructive-foreground: var(--foreground);
+    --border: 216 31% 23%;
+    --input: 216 24% 43%;
+    --ring: var(--accent);
+    --radius: .625rem;
+    --header-height: 4.25rem;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  h1, h2, h3 { @apply font-semibold tracking-tight; }
+  ::selection { @apply bg-primary text-primary-foreground; }
+  main[id], section[id] { scroll-margin-top: var(--header-height); }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-  }
-
-  code, pre {
-    font-family: 'JetBrains Mono', monospace;
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
   }
 }
 
 @layer components {
-  .section-container {
-    @apply max-w-6xl mx-auto px-6 py-20;
+  .site-container {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-shell {
+    @apply border-t border-border/75 py-[4.25rem] sm:py-24;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl font-bold mb-12 text-center;
+    @apply text-[clamp(2rem,4.2vw,3.8rem)] leading-[1.07] tracking-[-0.055em];
   }
 
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .section-intro {
+    @apply mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg;
   }
 
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1;
-    box-shadow: var(--shadow-card);
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase leading-relaxed tracking-[0.13em] text-primary;
   }
 
-  .card-hover:hover {
-    box-shadow: var(--shadow-glow);
+  .surface {
+    @apply min-w-0 rounded-lg border border-border bg-card;
   }
 
-  .glow-effect {
-    box-shadow: var(--shadow-glow);
+  .interactive-surface {
+    @apply transition-colors duration-200 hover:border-primary/55;
+  }
+
+  .icon-frame {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-md border border-primary/25 bg-primary/10 text-primary;
+  }
+
+  .portfolio-action {
+    @apply min-h-12 rounded-md px-5 font-semibold;
+  }
+
+  .portfolio-action-outline {
+    @apply border-input bg-transparent text-foreground hover:border-primary hover:bg-primary/10 hover:text-primary;
+  }
+
+  .nav-link {
+    @apply flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground;
+  }
+
+  .nav-link[aria-current="location"] {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .tech-tag {
+    @apply rounded border border-border bg-background/70 px-2.5 py-1 font-mono text-xs leading-relaxed text-muted-foreground;
+  }
+
+  .detail-list {
+    @apply space-y-3 text-sm leading-relaxed text-muted-foreground;
+  }
+
+  .detail-list > li {
+    @apply relative pl-4;
+  }
+
+  .detail-list > li::before {
+    @apply absolute left-0 top-[.59em] h-1 w-1 bg-accent content-[''];
+  }
+
+  .field {
+    @apply mt-2 w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground;
+  }
+}
+
+.hero-shell {
+  background:
+    radial-gradient(ellipse at 82% 36%, hsl(var(--primary) / .09), transparent 49%),
+    hsl(var(--background));
+}
+
+.topology-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--primary) / .11) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--primary) / .11) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 49% 47%, #000 32%, transparent 76%);
+}
+
+.topology-wire {
+  position: absolute;
+  border-color: hsl(var(--primary) / .5);
+}
+
+.topology-node {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border: 1px solid hsl(var(--primary));
+  border-radius: 50%;
+  background: hsl(var(--background));
+  box-shadow: 0 0 0 4px hsl(var(--primary) / .14);
+}
+
+.topology-node-accent {
+  border-color: hsl(var(--accent));
+  box-shadow: 0 0 0 4px hsl(var(--accent) / .15);
+}
+
+.reveal-in {
+  animation: section-enter 420ms ease-out both;
+}
+
+@keyframes section-enter {
+  from { opacity: .75; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }

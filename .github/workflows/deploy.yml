@@ -1,30 +1,103 @@
-name: Build and Deploy
+name: Build and publish portfolio to GitHub Pages
 
 on:
-  push:
-    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages from main after all checks
+        required: true
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
         with:
-          node-version: '18'
+          persist-credentials: false
 
-      - name: Install dependencies
+      - name: Set up Node.js 24 LTS
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+
+      - name: Install locked dependencies
         run: npm ci
 
-      - name: Build
+      - name: Validate application TypeScript
+        run: npm exec -- tsc --noEmit -p tsconfig.app.json
+
+      - name: Validate tooling TypeScript
+        run: npm exec -- tsc --noEmit -p tsconfig.node.json --tsBuildInfoFile "$RUNNER_TEMP/portfolio-tooling.tsbuildinfo"
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Vitest
+        run: npm test
+
+      - name: Build site
         run: npm run build
 
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Validate tracked paths and static artifact
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { execFileSync } from "node:child_process";
+          import { readFile, readdir } from "node:fs/promises";
+          import { join } from "node:path";
+
+          const privatePath = /(?:^|\/)(?:private\.local|\.git|(?:[^/]+)\.local|\.env(?:\.[^/]+)?)(?:\/|$)|\.(?:pdf|bak|pem|key|tmp|map)$/i;
+          const tracked = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
+          const emitted = await readdir("dist", { recursive: true });
+          assert.equal(tracked.filter(p => privatePath.test(p)).length, 0, "Restricted tracked paths detected");
+          assert.equal(emitted.filter(p => privatePath.test(p)).length, 0, "Restricted artifact paths detected");
+
+          const base = "/portfolio2chine2sohaib/";
+          const site = "https://sohaibchine111.github.io" + base;
+          const index = await readFile(join("dist", "index.html"), "utf8");
+          const notFound = await readFile(join("dist", "404.html"), "utf8");
+          assert.ok(notFound.includes('href="' + base + '"'), "Incorrect Pages 404 home link");
+          assert.ok(index.includes('rel="canonical" href="' + site + '"'));
+          assert.ok(index.includes(base + "assets/"));
+          assert.ok((await readFile(join("dist", "sitemap.xml"), "utf8")).includes("<loc>" + site + "</loc>"));
+          const text = (await Promise.all(emitted.filter(p => /\.(html|js|css)$/.test(p)).map(p => readFile(join("dist", p), "utf8")))).join("\n");
+          const sensitive = /(?:[A-Z]:[\\/](?:Users|Windows)[\\/]|file:\/{2,3}[A-Z]:|(?:gh[pousr]_|github_pat_)[a-z\d_]{20,}|(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/i;
+          assert.equal(sensitive.test(text), false, "A credential or private path pattern occurs in the static build");
+          JS
+
+      - name: Check release dependency advisories
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        run: npm audit --audit-level=high
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          publish_branch: gh-pages
+          path: dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

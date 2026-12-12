@@ -1,55 +1,34 @@
-# 🚀 Personal Portfolio Website
+# Sohaib Chine · Network Engineer
 
-Welcome to my personal portfolio project.
-This website showcases my projects, skills, experience, and background as a developer.
+An English-language portfolio covering network engineering, telecommunications, applied AI, and research.
 
-## 🌐 Live Demo
+- [Live portfolio](https://sohaibchine111.github.io/portfolio2chine2sohaib/)
+- [GitHub repository](https://github.com/sohaibchine111/portfolio2chine2sohaib)
 
-👉 https://takachi05.github.io/portfolio2chine2sohaib/
+The site uses React, TypeScript, Vite, Tailwind CSS, and shadcn/ui. GitHub Pages serves it under `/portfolio2chine2sohaib/`.
 
+## Run locally
 
-## 📌 About This Project
+Use Node.js 24.24.0 LTS, declared in `.node-version`. Check `node --version` before installing dependencies.
 
-This portfolio was built to present:
-
-💼 My projects and achievements
-
-🧠 My technical skills
-
-🎓 My education and background
-
-📬 Contact information
-
-It is designed with a modern UI, responsive layout, and smooth user experience.
-
-##🛠️ Technologies Used
-
-This project is built with:
-
-⚡ Vite
-
-⚛️ React
-
-🟦 TypeScript
-
-🎨 Tailwind CSS
-
-🧩 shadcn-ui
-
-## 🧑‍💻 Getting Started (Run Locally)
-
-To run this project locally:
-
-### 1. Clone the repository
-git clone https://github.com/yourusername/repository-name.git
-
-### 2. Navigate into the project folder
-cd repository-name
-
-### 3. Install dependencies
-npm install
-
-### 4. Start development server
+```sh
+git clone https://github.com/sohaibchine111/portfolio2chine2sohaib.git
+cd portfolio2chine2sohaib
+npm ci
 npm run dev
+```
 
+Open [the development server](http://127.0.0.1:8080/portfolio2chine2sohaib/).
 
+## Preview the production build
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+Open [the production preview](http://127.0.0.1:4173/portfolio2chine2sohaib/). The build uses the same subpath as GitHub Pages.
+
+The download control is hidden pending approval of the public CV. The build currently ships without a CV.
+
+See the [GitHub Pages release runbook](DEPLOYMENT.md) for validation, publishing-source setup, deployment, and rollback.

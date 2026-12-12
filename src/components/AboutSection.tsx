@@ -1,63 +1,36 @@
-import { User, Code, GraduationCap } from "lucide-react";
-import profileImage from "@/assets/profile.jpg";
-const AboutSection = () => {
-  return <section id="about" className="bg-card">
-      <div className="section-container">
-        <h2 className="section-title text-muted-foreground">
-          <span className="gradient-text">About</span> Me
-        </h2>
-        
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 opacity-0 animate-slide-in-left" style={{
-          animationDelay: '0.2s'
-        }}>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              I'm a passionate Computer Engineer driven by the challenge of designing 
-              intelligent systems that operate in real-world and resource-constrained 
-              environments. My interests span machine learning, system optimization, 
-              and data-driven engineering, where I focus on turning complex ideas into 
-              practical, efficient solutions.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              When I'm not building or experimenting, you'll find me exploring emerging 
-              technologies, refining research ideas, and continuously learning—often in 
-              challenging environments—driven by curiosity, resilience, and the desire 
-              to create systems that truly make an impact.
-            </p>
-            
-            <div className="grid grid-cols-3 gap-6 pt-6">
-              <div className="text-center p-4 rounded-lg bg-secondary/50">
-                <Code className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-2xl font-bold text-secondary-foreground">3</p>
-                <p className="text-sm text-muted-foreground">Projects</p>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-secondary/50">
-                <GraduationCap className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-2xl font-bold text-secondary-foreground">Fresh</p>
-                <p className="text-sm text-muted-foreground">Graduate</p>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-secondary/50">
-                <User className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-2xl font-bold text-secondary-foreground">∞</p>
-                <p className="text-sm text-muted-foreground">Curiosity</p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="relative opacity-0 animate-slide-in-right" style={{
-          animationDelay: '0.3s'
-        }}>
-            <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 p-2 flex items-center justify-center overflow-hidden">
-              <img 
-                src={profileImage} 
-                alt="Chine Sohaib" 
-                className="w-full h-full object-cover rounded-xl"
-              />
-            </div>
-            <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
-          </div>
+import { ArrowUpRight, GraduationCap, Network } from "lucide-react";
+
+const AboutSection = () => (
+  <section id="about" tabIndex={-1} aria-labelledby="about-title" className="section-shell bg-muted/40">
+    <div className="site-container grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <div>
+        <h2 id="about-title" className="section-title">About me</h2>
+        <p className="section-intro text-foreground">I’m interested in making communication networks more reliable and efficient.</p>
+      </div>
+      <div className="min-w-0">
+        <div className="space-y-4 text-base leading-[1.8] text-muted-foreground sm:text-lg">
+          <p>
+            I trained in computer engineering, specializing in networks and artificial intelligence, and completed an M2 in Telecommunication Systems in Algeria. I’m currently pursuing an M1 in Telecommunications, Networks and Multimedia at Université Paris-Saclay.
+          </p>
+          <p>
+            At Algérie Télécom, I monitored network equipment and analyzed performance indicators. I’ve also co-authored research on using machine learning to predict demand and improve content caching in vehicular networks.
+          </p>
+        </div>
+        <div className="mt-7 grid gap-3 sm:grid-cols-2">
+          <a href="#education" className="surface interactive-surface group flex min-h-14 items-center gap-3 px-4 py-2 text-sm font-medium">
+            <GraduationCap aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+            Academic background
+            <ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+          </a>
+          <a href="#publications" className="surface interactive-surface group flex min-h-14 items-center gap-3 px-4 py-2 text-sm font-medium">
+            <Network aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+            Vehicular network research
+            <ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+          </a>
         </div>
       </div>
-    </section>;
-};
+    </div>
+  </section>
+);
+
 export default AboutSection;
